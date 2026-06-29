@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; padding: 0; background: transparent; font-family: var(--font-sans, sans-serif); }
+  .diagram-wrap { overflow-x: auto; }
+  svg text { font-family: var(--font-sans, sans-serif); }
+</style>
+</head>
+<body>
+<div class="diagram-wrap">
+<svg width="100%" viewBox="0 0 1200 1380" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Diagrama de clases — Test Espacial: Figuras Idénticas y Desplazamiento</title>
+  <desc>Diagrama de clases en Java 21 con OpenXava para el Test Espacial psicológico, mostrando la jerarquía de clases, relaciones de herencia, composición y dependencia.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1 5L7 1L13 5L7 9Z" fill="none" stroke="context-stroke" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond-filled" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1 5L7 1L13 5L7 9Z" fill="context-stroke" stroke="context-stroke" stroke-width="1.2"/>
+    </marker>
+    <marker id="triangle" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="none" stroke="context-stroke" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- LEYENDA -->
+  <!-- ═══════════════════════════════════════════ -->
+  <rect x="20" y="16" width="340" height="130" rx="8" fill="none" stroke="var(--color-border-tertiary, #ccc)" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="36" y="38" class="th" font-size="12" font-weight="500" fill="var(--color-text-primary)">Leyenda</text>
+  <line x1="36" y1="56" x2="80" y2="56" stroke="var(--color-text-secondary)" stroke-width="1.2" stroke-dasharray="5 3" marker-start="url(#triangle)"/>
+  <text x="88" y="60" class="ts" font-size="11" fill="var(--color-text-secondary)">Herencia (extends)</text>
+  <line x1="36" y1="78" x2="80" y2="78" stroke="var(--color-text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="88" y="82" class="ts" font-size="11" fill="var(--color-text-secondary)">Dependencia / uso</text>
+  <line x1="36" y1="100" x2="80" y2="100" stroke="var(--color-text-secondary)" stroke-width="1.2" marker-end="url(#diamond-filled)"/>
+  <text x="88" y="104" class="ts" font-size="11" fill="var(--color-text-secondary)">Composición</text>
+  <line x1="36" y1="122" x2="80" y2="122" stroke="var(--color-text-secondary)" stroke-width="1.2" marker-end="url(#diamond)"/>
+  <text x="88" y="126" class="ts" font-size="11" fill="var(--color-text-secondary)">Agregación</text>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CAPA: OpenXava / Persistencia -->
+  <!-- ═══════════════════════════════════════════ -->
+  <rect x="20" y="160" width="1160" height="40" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.8" stroke-dasharray="5 3"/>
+  <text x="590" y="186" text-anchor="middle" font-size="12" font-weight="500" fill="#0F6E56" font-family="var(--font-sans, sans-serif)">Capa de Persistencia / Administrativo — OpenXava + JPA (Jakarta Persistence 3.x)</text>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Persona (abstracta) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-persona">
+    <rect x="440" y="215" width="280" height="164" rx="6" fill="var(--color-background-secondary)" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="440" y="215" width="280" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="440" y="233" width="280" height="12" rx="0" fill="#EEEDFE"/>
+    <text x="580" y="235" text-anchor="middle" font-size="10" font-style="italic" fill="#534AB7" font-family="var(--font-sans, sans-serif)">«abstract»</text>
+    <text x="580" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#3C3489" font-family="var(--font-sans, sans-serif)">Persona</text>
+    <line x1="440" y1="248" x2="720" y2="248" stroke="#534AB7" stroke-width="0.8"/>
+    <text x="452" y="264" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– id: Long</text>
+    <text x="452" y="280" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– nombre: String</text>
+    <text x="452" y="296" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– apellido: String</text>
+    <text x="452" y="312" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– fechaNacimiento: LocalDate</text>
+    <text x="452" y="328" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– correo: String</text>
+    <line x1="440" y1="334" x2="720" y2="334" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="452" y="350" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ getEdad(): int</text>
+    <text x="452" y="366" font-size="11" font-style="italic" fill="var(--color-text-tertiary)" font-family="var(--font-sans, sans-serif)">+ getNombreCompleto(): String</text>
+    <text x="452" y="382" font-size="10" fill="#9F9CF0" font-family="var(--font-sans, sans-serif)">@Entity  @Inheritance(JOINED)</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Evaluado (extiende Persona) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-evaluado">
+    <rect x="100" y="450" width="260" height="190" rx="6" fill="var(--color-background-secondary)" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="100" y="450" width="260" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="100" y="468" width="260" height="12" rx="0" fill="#EEEDFE"/>
+    <text x="230" y="468" text-anchor="middle" font-size="10" fill="#534AB7" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="230" y="482" text-anchor="middle" font-size="13" font-weight="500" fill="#3C3489" font-family="var(--font-sans, sans-serif)">Evaluado</text>
+    <line x1="100" y1="482" x2="360" y2="482" stroke="#534AB7" stroke-width="0.8"/>
+    <text x="112" y="498" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– codigoEvaluado: String</text>
+    <text x="112" y="514" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– nivelEducativo: String</text>
+    <text x="112" y="530" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– genero: Genero</text>
+    <line x1="100" y1="538" x2="360" y2="538" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="112" y="554" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ getResultados(): List</text>
+    <text x="112" y="570" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ asignarTest(t: Test): void</text>
+    <text x="112" y="590" font-size="10" fill="#9F9CF0" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(Evaluado)</text>
+    <text x="112" y="605" font-size="10" fill="#9F9CF0" font-family="var(--font-sans, sans-serif)">@View(members="...")</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Evaluador (extiende Persona) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-evaluador">
+    <rect x="810" y="450" width="260" height="190" rx="6" fill="var(--color-background-secondary)" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="810" y="450" width="260" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="810" y="468" width="260" height="12" rx="0" fill="#EEEDFE"/>
+    <text x="940" y="468" text-anchor="middle" font-size="10" fill="#534AB7" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="940" y="482" text-anchor="middle" font-size="13" font-weight="500" fill="#3C3489" font-family="var(--font-sans, sans-serif)">Evaluador</text>
+    <line x1="810" y1="482" x2="1070" y2="482" stroke="#534AB7" stroke-width="0.8"/>
+    <text x="822" y="498" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– licencia: String</text>
+    <text x="822" y="514" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– especialidad: String</text>
+    <text x="822" y="530" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– fechaRegistro: LocalDate</text>
+    <line x1="810" y1="538" x2="1070" y2="538" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="822" y="554" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ crearSesion(e: Evaluado): Sesion</text>
+    <text x="822" y="570" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ calificarRespuesta(): void</text>
+    <text x="822" y="590" font-size="10" fill="#9F9CF0" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(Evaluador)</text>
+    <text x="822" y="605" font-size="10" fill="#9F9CF0" font-family="var(--font-sans, sans-serif)">@View(members="...")</text>
+  </g>
+
+  <!-- Herencias → Persona (línea con triángulo hueco al llegar a Persona) -->
+  <!-- Evaluado → Persona -->
+  <line x1="230" y1="450" x2="510" y2="382" stroke="#534AB7" stroke-width="1.2" stroke-dasharray="6 0" marker-end="url(#triangle)"/>
+  <!-- Evaluador → Persona -->
+  <line x1="940" y1="450" x2="660" y2="382" stroke="#534AB7" stroke-width="1.2" marker-end="url(#triangle)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Test (abstracta) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-test">
+    <rect x="440" y="700" width="290" height="200" rx="6" fill="var(--color-background-secondary)" stroke="#0F6E56" stroke-width="1.2"/>
+    <rect x="440" y="700" width="290" height="30" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+    <rect x="440" y="718" width="290" height="12" rx="0" fill="#E1F5EE"/>
+    <text x="585" y="718" text-anchor="middle" font-size="10" font-style="italic" fill="#0F6E56" font-family="var(--font-sans, sans-serif)">«abstract entity»</text>
+    <text x="585" y="732" text-anchor="middle" font-size="13" font-weight="500" fill="#085041" font-family="var(--font-sans, sans-serif)">Test</text>
+    <line x1="440" y1="732" x2="730" y2="732" stroke="#0F6E56" stroke-width="0.8"/>
+    <text x="452" y="748" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– id: Long</text>
+    <text x="452" y="764" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– nombre: String</text>
+    <text x="452" y="780" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– descripcion: String</text>
+    <text x="452" y="796" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– tiempoLimite: int  // segundos</text>
+    <text x="452" y="812" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– instrucciones: String</text>
+    <line x1="440" y1="820" x2="730" y2="820" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="452" y="836" font-size="11" font-style="italic" fill="var(--color-text-tertiary)" font-family="var(--font-sans, sans-serif)">+ ejecutar(sesion: Sesion): void</text>
+    <text x="452" y="852" font-size="11" font-style="italic" fill="var(--color-text-tertiary)" font-family="var(--font-sans, sans-serif)">+ calcularPuntaje(): double</text>
+    <text x="452" y="872" font-size="10" fill="#1D9E75" font-family="var(--font-sans, sans-serif)">@Entity  @Inheritance(JOINED)</text>
+    <text x="452" y="888" font-size="10" fill="#1D9E75" font-family="var(--font-sans, sans-serif)">@Tab(name="Tests")</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: TestEspacial (extiende Test) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-testespacial">
+    <rect x="440" y="960" width="290" height="170" rx="6" fill="var(--color-background-secondary)" stroke="#0F6E56" stroke-width="1.4"/>
+    <rect x="440" y="960" width="290" height="30" rx="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="1.4"/>
+    <rect x="440" y="978" width="290" height="12" rx="0" fill="#9FE1CB"/>
+    <text x="585" y="978" text-anchor="middle" font-size="10" fill="#085041" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="585" y="992" text-anchor="middle" font-size="13" font-weight="500" fill="#04342C" font-family="var(--font-sans, sans-serif)">TestEspacial</text>
+    <line x1="440" y1="992" x2="730" y2="992" stroke="#0F6E56" stroke-width="0.8"/>
+    <text x="452" y="1008" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– tipoEspacial: TipoEspacial</text>
+    <text x="452" y="1024" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– nivelDificultad: Dificultad</text>
+    <text x="452" y="1040" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– totalPreguntas: int</text>
+    <line x1="440" y1="1048" x2="730" y2="1048" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="452" y="1064" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ ejecutar(sesion: Sesion): void</text>
+    <text x="452" y="1080" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ calcularPuntaje(): double</text>
+    <text x="452" y="1100" font-size="10" fill="#1D9E75" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(TestEspacial)</text>
+    <text x="452" y="1116" font-size="10" fill="#1D9E75" font-family="var(--font-sans, sans-serif)">@View(members="tipoEspacial...")</text>
+  </g>
+  <!-- Herencia Test → TestEspacial -->
+  <line x1="585" y1="960" x2="585" y2="902" stroke="#0F6E56" stroke-width="1.2" marker-end="url(#triangle)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: FigurasIdenticas (extiende TestEspacial) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-figuras">
+    <rect x="80" y="1200" width="310" height="180" rx="6" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="1.2"/>
+    <rect x="80" y="1200" width="310" height="30" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+    <rect x="80" y="1218" width="310" height="12" rx="0" fill="#E6F1FB"/>
+    <text x="235" y="1218" text-anchor="middle" font-size="10" fill="#185FA5" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="235" y="1232" text-anchor="middle" font-size="13" font-weight="500" fill="#0C447C" font-family="var(--font-sans, sans-serif)">FigurasIdenticas</text>
+    <line x1="80" y1="1232" x2="390" y2="1232" stroke="#185FA5" stroke-width="0.8"/>
+    <text x="92" y="1248" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– figuraModelo: ImagenFigura</text>
+    <text x="92" y="1264" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– opcionesRespuesta: List&lt;ImagenFigura&gt;</text>
+    <text x="92" y="1280" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– respuestaCorrecta: int</text>
+    <text x="92" y="1296" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– permitirRotacion: boolean</text>
+    <line x1="80" y1="1302" x2="390" y2="1302" stroke="#185FA5" stroke-width="0.5"/>
+    <text x="92" y="1318" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ ejecutar(sesion: Sesion): void</text>
+    <text x="92" y="1334" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ calcularPuntaje(): double</text>
+    <text x="92" y="1355" font-size="10" fill="#378ADD" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(FigurasIdenticas)</text>
+    <text x="92" y="1370" font-size="10" fill="#378ADD" font-family="var(--font-sans, sans-serif)">@ListProperties("figuraModelo...")</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Desplazamiento (extiende TestEspacial) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-desplazamiento">
+    <rect x="810" y="1200" width="310" height="180" rx="6" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="1.2"/>
+    <rect x="810" y="1200" width="310" height="30" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+    <rect x="810" y="1218" width="310" height="12" rx="0" fill="#E6F1FB"/>
+    <text x="965" y="1218" text-anchor="middle" font-size="10" fill="#185FA5" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="965" y="1232" text-anchor="middle" font-size="13" font-weight="500" fill="#0C447C" font-family="var(--font-sans, sans-serif)">Desplazamiento</text>
+    <line x1="810" y1="1232" x2="1120" y2="1232" stroke="#185FA5" stroke-width="0.8"/>
+    <text x="822" y="1248" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– imagenInicial: ImagenFigura</text>
+    <text x="822" y="1264" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– imagenFinal: ImagenFigura</text>
+    <text x="822" y="1280" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– ejeDesplazamiento: String</text>
+    <text x="822" y="1296" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– gradosRotacion: int</text>
+    <line x1="810" y1="1302" x2="1120" y2="1302" stroke="#185FA5" stroke-width="0.5"/>
+    <text x="822" y="1318" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ ejecutar(sesion: Sesion): void</text>
+    <text x="822" y="1334" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ calcularPuntaje(): double</text>
+    <text x="822" y="1355" font-size="10" fill="#378ADD" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(Desplazamiento)</text>
+    <text x="822" y="1370" font-size="10" fill="#378ADD" font-family="var(--font-sans, sans-serif)">@ListProperties("imagenInicial...")</text>
+  </g>
+
+  <!-- Herencias desde TestEspacial hacia los 2 subtipos -->
+  <!-- FigurasIdenticas → TestEspacial -->
+  <path d="M235 1200 L235 1145 L585 1145 L585 1130" fill="none" stroke="#185FA5" stroke-width="1.2" marker-end="url(#triangle)"/>
+  <!-- Desplazamiento → TestEspacial -->
+  <path d="M965 1200 L965 1145 L585 1145" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Sesion -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-sesion">
+    <rect x="440" y="440" width="290" height="210" rx="6" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="1.2"/>
+    <!-- posicionamos a la derecha -->
+  </g>
+
+  <!-- Reposicionar Sesion más a la derecha para no chocar -->
+  <!-- CLASE: Sesion — columna derecha x=810 area, y=700 -->
+  <g id="cls-sesion2">
+    <rect x="440" y="440" width="0" height="0"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Sesion (bloque separado arriba-derecha) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- Sesion ocupa un bloque flotante central-derecho -->
+  <!-- x=810 too wide; use a narrower position. Let's place Sesion between Test and Evaluado at y=680 area -->
+  <!-- We'll put Sesion at x=50 y=700, shifted out of collision range -->
+
+  <!-- Actually: Sesion at x=50 y=700 colides with Evaluado x=100 y=450 which ends at y=640 — so y=700 is safe -->
+  <!-- Sesion should also link to Test (at x=440 y=700) — place Sesion to the left -->
+
+  <g id="sesion-block">
+    <rect x="50" y="700" width="300" height="210" rx="6" fill="var(--color-background-secondary)" stroke="#BA7517" stroke-width="1.2"/>
+    <rect x="50" y="700" width="300" height="30" rx="6" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.2"/>
+    <rect x="50" y="718" width="300" height="12" rx="0" fill="#FAEEDA"/>
+    <text x="200" y="718" text-anchor="middle" font-size="10" fill="#BA7517" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="200" y="732" text-anchor="middle" font-size="13" font-weight="500" fill="#633806" font-family="var(--font-sans, sans-serif)">Sesion</text>
+    <line x1="50" y1="732" x2="350" y2="732" stroke="#BA7517" stroke-width="0.8"/>
+    <text x="62" y="748" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– id: Long</text>
+    <text x="62" y="764" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– fechaInicio: LocalDateTime</text>
+    <text x="62" y="780" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– fechaFin: LocalDateTime</text>
+    <text x="62" y="796" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– estado: EstadoSesion</text>
+    <text x="62" y="812" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– evaluado: Evaluado</text>
+    <text x="62" y="828" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– evaluador: Evaluador</text>
+    <line x1="50" y1="836" x2="350" y2="836" stroke="#BA7517" stroke-width="0.5"/>
+    <text x="62" y="852" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ iniciar(): void</text>
+    <text x="62" y="868" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ finalizar(): void</text>
+    <text x="62" y="888" font-size="10" fill="#EF9F27" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(Sesion)</text>
+    <text x="62" y="902" font-size="10" fill="#EF9F27" font-family="var(--font-sans, sans-serif)">@View(members="evaluado, test...")</text>
+  </g>
+
+  <!-- Sesion usa a Evaluado (dependencia) -->
+  <path d="M200 700 L230 640" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <!-- Sesion usa a Evaluador (dependencia) -->
+  <path d="M350 700 L360 690 L810 540" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <!-- Sesion usa Test (dependencia) -->
+  <path d="M350 800 L438 785" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Resultado -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-resultado">
+    <rect x="810" y="700" width="290" height="200" rx="6" fill="var(--color-background-secondary)" stroke="#993C1D" stroke-width="1.2"/>
+    <rect x="810" y="700" width="290" height="30" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1.2"/>
+    <rect x="810" y="718" width="290" height="12" rx="0" fill="#FAECE7"/>
+    <text x="955" y="718" text-anchor="middle" font-size="10" fill="#993C1D" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="955" y="732" text-anchor="middle" font-size="13" font-weight="500" fill="#4A1B0C" font-family="var(--font-sans, sans-serif)">Resultado</text>
+    <line x1="810" y1="732" x2="1100" y2="732" stroke="#993C1D" stroke-width="0.8"/>
+    <text x="822" y="748" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– id: Long</text>
+    <text x="822" y="764" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– puntajeBruto: double</text>
+    <text x="822" y="780" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– puntajeEscalar: double</text>
+    <text x="822" y="796" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– percentil: double</text>
+    <text x="822" y="812" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– tiempoEmpleado: long</text>
+    <text x="822" y="828" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– observaciones: String</text>
+    <line x1="810" y1="836" x2="1100" y2="836" stroke="#993C1D" stroke-width="0.5"/>
+    <text x="822" y="852" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ generarReporte(): String</text>
+    <text x="822" y="868" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ clasificarNivel(): String</text>
+    <text x="822" y="888" font-size="10" fill="#D85A30" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(Resultado)</text>
+    <text x="822" y="902" font-size="10" fill="#D85A30" font-family="var(--font-sans, sans-serif)">@View(members="puntaje, sesion...")</text>
+  </g>
+
+  <!-- Resultado ← composición de Sesion (sesion genera resultado) -->
+  <path d="M730 790 L808 790" fill="none" stroke="#BA7517" stroke-width="1.2" marker-end="url(#diamond-filled)"/>
+
+  <!-- Resultado usa Test (sabe de qué test viene) -->
+  <path d="M955 700 L720 760" fill="none" stroke="#993C1D" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ENUM: TipoEspacial -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="enum-tipo">
+    <rect x="810" y="960" width="260" height="100" rx="6" fill="var(--color-background-secondary)" stroke="var(--color-border-primary, #999)" stroke-width="1" stroke-dasharray="4 2"/>
+    <rect x="810" y="960" width="260" height="28" rx="6" fill="var(--color-background-tertiary, #f5f5f5)" stroke="var(--color-border-secondary, #aaa)" stroke-width="1" stroke-dasharray="0"/>
+    <rect x="810" y="978" width="260" height="10" rx="0" fill="var(--color-background-tertiary, #f5f5f5)"/>
+    <text x="940" y="976" text-anchor="middle" font-size="10" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">«enumeration»</text>
+    <text x="940" y="990" text-anchor="middle" font-size="12" font-weight="500" fill="var(--color-text-primary)" font-family="var(--font-sans, sans-serif)">TipoEspacial</text>
+    <line x1="810" y1="990" x2="1070" y2="990" stroke="var(--color-border-secondary)" stroke-width="0.8"/>
+    <text x="822" y="1008" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">FIGURAS_IDENTICAS</text>
+    <text x="822" y="1024" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">DESPLAZAMIENTO</text>
+    <text x="822" y="1040" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">AMBOS</text>
+  </g>
+  <!-- TestEspacial usa TipoEspacial -->
+  <path d="M730 1020 L808 1020" fill="none" stroke="var(--color-border-primary,#888)" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ENUM: Dificultad -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="enum-dif">
+    <rect x="810" y="1080" width="200" height="110" rx="6" fill="var(--color-background-secondary)" stroke="var(--color-border-primary, #999)" stroke-width="1" stroke-dasharray="4 2"/>
+    <rect x="810" y="1080" width="200" height="28" rx="6" fill="var(--color-background-tertiary, #f5f5f5)" stroke="var(--color-border-secondary, #aaa)" stroke-width="1" stroke-dasharray="0"/>
+    <rect x="810" y="1098" width="200" height="10" rx="0" fill="var(--color-background-tertiary, #f5f5f5)"/>
+    <text x="910" y="1096" text-anchor="middle" font-size="10" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">«enumeration»</text>
+    <text x="910" y="1110" text-anchor="middle" font-size="12" font-weight="500" fill="var(--color-text-primary)" font-family="var(--font-sans, sans-serif)">Dificultad</text>
+    <line x1="810" y1="1110" x2="1010" y2="1110" stroke="var(--color-border-secondary)" stroke-width="0.8"/>
+    <text x="822" y="1128" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">FACIL</text>
+    <text x="822" y="1144" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">MEDIA</text>
+    <text x="822" y="1160" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">DIFICIL</text>
+    <text x="822" y="1176" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">EXPERTO</text>
+  </g>
+  <!-- TestEspacial usa Dificultad -->
+  <path d="M730 1040 L780 1040 L780 1140 L808 1140" fill="none" stroke="var(--color-border-primary,#888)" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: ImagenFigura -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-imagen">
+    <rect x="50" y="960" width="280" height="170" rx="6" fill="var(--color-background-secondary)" stroke="#3B6D11" stroke-width="1.2"/>
+    <rect x="50" y="960" width="280" height="30" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+    <rect x="50" y="978" width="280" height="12" rx="0" fill="#EAF3DE"/>
+    <text x="190" y="978" text-anchor="middle" font-size="10" fill="#3B6D11" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="190" y="992" text-anchor="middle" font-size="13" font-weight="500" fill="#173404" font-family="var(--font-sans, sans-serif)">ImagenFigura</text>
+    <line x1="50" y1="992" x2="330" y2="992" stroke="#3B6D11" stroke-width="0.8"/>
+    <text x="62" y="1008" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– id: Long</text>
+    <text x="62" y="1024" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– rutaArchivo: String</text>
+    <text x="62" y="1040" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– descripcion: String</text>
+    <text x="62" y="1056" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– rotacion: int  // grados</text>
+    <text x="62" y="1072" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– espejada: boolean</text>
+    <line x1="50" y1="1080" x2="330" y2="1080" stroke="#3B6D11" stroke-width="0.5"/>
+    <text x="62" y="1096" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ cargar(): byte[]</text>
+    <text x="62" y="1112" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ aplicarTransformacion(): void</text>
+    <text x="62" y="1130" font-size="10" fill="#639922" font-family="var(--font-sans, sans-serif)">@Entity</text>
+  </g>
+
+  <!-- FigurasIdenticas agrega ImagenFigura -->
+  <path d="M235 1200 L235 1136 L190 1136 L190 1130" fill="none" stroke="#3B6D11" stroke-width="1" marker-end="url(#diamond)"/>
+  <!-- Desplazamiento agrega ImagenFigura -->
+  <path d="M965 1200 L965 1160 L550 1160 L550 1080 L330 1080" fill="none" stroke="#3B6D11" stroke-width="1" marker-end="url(#diamond)"/>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CLASE: Pregunta -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g id="cls-pregunta">
+    <rect x="50" y="1145" width="280" height="150" rx="6" fill="var(--color-background-secondary)" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="50" y="1145" width="280" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+    <rect x="50" y="1163" width="280" height="12" rx="0" fill="#EEEDFE"/>
+    <text x="190" y="1163" text-anchor="middle" font-size="10" fill="#534AB7" font-family="var(--font-sans, sans-serif)">«entity»</text>
+    <text x="190" y="1177" text-anchor="middle" font-size="13" font-weight="500" fill="#3C3489" font-family="var(--font-sans, sans-serif)">Pregunta</text>
+    <line x1="50" y1="1177" x2="330" y2="1177" stroke="#534AB7" stroke-width="0.8"/>
+    <text x="62" y="1193" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– id: Long</text>
+    <text x="62" y="1209" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– enunciado: String</text>
+    <text x="62" y="1225" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– numeroPregunta: int</text>
+    <text x="62" y="1241" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">– tipoPregunta: TipoEspacial</text>
+    <line x1="50" y1="1249" x2="330" y2="1249" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="62" y="1265" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-sans, sans-serif)">+ validarRespuesta(r: int): boolean</text>
+    <text x="62" y="1285" font-size="10" fill="#9F9CF0" font-family="var(--font-sans, sans-serif)">@Entity  @Tab(Pregunta)</text>
+  </g>
+
+  <!-- TestEspacial composición de Pregunta -->
+  <path d="M440 1050 L260 1050 L260 1145" fill="none" stroke="#0F6E56" stroke-width="1.2" marker-end="url(#diamond-filled)"/>
+
+</svg>
+</div>
+</body>
+</html>
