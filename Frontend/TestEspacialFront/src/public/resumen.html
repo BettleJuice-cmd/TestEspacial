@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Espacial - Resultado</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <h1>Resultado del Test</h1>
+            <p class="subtitulo">Test Espacial — UAM</p>
+        </header>
+
+        <main class="card">
+
+            <div id="infoEvaluado" class="info-box">
+                <p><strong>Evaluado:</strong> <span id="nombreEvaluado"></span></p>
+                <p><strong>Test:</strong> <span id="nombreTest"></span></p>
+                <p><strong>Tipo:</strong> <span id="tipoTest"></span></p>
+            </div>
+
+            <!-- Puntaje grande -->
+            <div class="resultado-puntaje">
+                <div class="puntaje-circulo">
+                    <span id="puntajeDirecto">0</span>
+                    <small>pts</small>
+                </div>
+                <p class="nivel" id="nivelTexto"></p>
+            </div>
+
+            <!-- Detalle -->
+            <div class="resultado-detalle">
+                <div class="resultado-item acierto">
+                    <span class="resultado-num" id="aciertos">0</span>
+                    <span class="resultado-label">Aciertos</span>
+                </div>
+                <div class="resultado-item error">
+                    <span class="resultado-num" id="errores">0</span>
+                    <span class="resultado-label">Errores</span>
+                </div>
+                <div class="resultado-item omitida">
+                    <span class="resultado-num" id="omitidas">0</span>
+                    <span class="resultado-label">Omitidas</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="window.location.href='index.html'">
+                Volver al Inicio
+            </button>
+
+        </main>
+
+    </div>
+
+    <script src="js/resumen.js"></script>
+</body>
+</html>

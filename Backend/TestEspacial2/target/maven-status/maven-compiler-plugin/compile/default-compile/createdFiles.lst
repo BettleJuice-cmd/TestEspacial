@@ -1,0 +1,12 @@
+ni\uam\edu\TestEspacial\run\TestEspacial.class
+ni\uam\edu\TestEspacial\modelo\AplicacionTest.class
+ni\uam\edu\TestEspacial\modelo\RespuestaEspacial.class
+ni\uam\edu\TestEspacial\enums\LetraOpcion.class
+ni\uam\edu\TestEspacial\modelo\OpcionEspacial.class
+ni\uam\edu\TestEspacial\modelo\PreguntaEspacial.class
+ni\uam\edu\TestEspacial\modelo\ResultadoTest.class
+ni\uam\edu\TestEspacial\modelo\Evaluado.class
+ni\uam\edu\TestEspacial\modelo\TestEspacial.class
+ni\uam\edu\TestEspacial\enums\TipoSubtest.class
+ni\uam\edu\TestEspacial\run\DBManager.class
+ni\uam\edu\TestEspacial\enums\EstadoAplicacion.class

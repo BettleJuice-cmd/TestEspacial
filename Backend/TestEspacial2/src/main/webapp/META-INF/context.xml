@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Context>
+
+	<JarScanner scanClassPath="false" />
+	<CookieProcessor sameSiteCookies="lax" />
+
+	<!--
+	  CONFIGURACION DE BASE DE DATOS — PostgreSQL
+	  Cambia: username, password y el nombre de la BD en la url
+	  La BD debe existir en PostgreSQL antes de correr el proyecto.
+
+	  Para crearla en PostgreSQL ejecuta:
+	    CREATE DATABASE testespacialdb;
+	-->
+	<Resource name="jdbc/TestEspacialDS" auth="Container" type="javax.sql.DataSource"
+		  maxTotal="20" maxIdle="5" maxWaitMillis="10000"
+		  username="postgres"
+		  password="1234"
+		  driverClassName="org.postgresql.Driver"
+		  url="jdbc:postgresql://localhost/testespacial"/>
+
+</Context>

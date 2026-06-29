@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Espacial - UAM</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <h1>Test Espacial</h1>
+            <p class="subtitulo">Figuras Idénticas y Desplazamiento</p>
+            <p class="institucion">Universidad Americana — UAM</p>
+        </header>
+
+        <main class="card">
+
+            <h2>Datos del Evaluado</h2>
+
+            <div class="form-group">
+                <label for="evaluadoId">Número de ID del Evaluado</label>
+                <input type="number" id="evaluadoId" placeholder="Ej: 1" min="1"/>
+            </div>
+
+            <button class="btn-primary" onclick="buscarEvaluado()">Buscar</button>
+
+            <!-- Se muestra al encontrar el evaluado -->
+            <div id="infoEvaluado" class="info-box oculto">
+                <p><strong>Nombre:</strong> <span id="nombreEvaluado"></span></p>
+                <p><strong>Estudios:</strong> <span id="estudiosEvaluado"></span></p>
+            </div>
+
+            <!-- Selector de test -->
+            <div id="seccionTest" class="oculto">
+                <h2>Seleccionar Test</h2>
+                <div class="form-group">
+                    <label for="testSelect">Test disponible</label>
+                    <select id="testSelect"></select>
+                </div>
+                <button class="btn-success" onclick="iniciarTest()">Iniciar Test</button>
+            </div>
+
+            <p id="error" class="error oculto"></p>
+
+        </main>
+
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

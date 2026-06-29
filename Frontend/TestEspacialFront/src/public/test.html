@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Espacial - Preguntas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <h1 id="tituloTest">Test Espacial</h1>
+            <div class="barra-progreso-wrap">
+                <div class="barra-info">
+                    <span id="progreso">Pregunta 1 de ?</span>
+                    <span id="cronometro" class="cronometro">⏱ 00:00</span>
+                </div>
+                <div class="barra-progreso">
+                    <div id="barraFill" class="barra-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="card">
+
+            <!-- Número y tipo de pregunta -->
+            <div class="pregunta-header">
+                <span id="numeroPregunta" class="badge">Pregunta 1</span>
+                <span id="tipoPregunta" class="badge badge-tipo"></span>
+            </div>
+
+            <!-- Enunciado -->
+            <p id="enunciado" class="enunciado"></p>
+
+            <!-- Figura base / modelo -->
+            <div class="figura-modelo-wrap">
+                <p class="etiqueta-figura">Figura modelo:</p>
+                <img id="figuraBase" class="figura-modelo" src="" alt="Figura base" 
+                     onerror="this.style.display='none'"/>
+                <div id="figuraBasePlaceholder" class="figura-placeholder">
+                    [ Imagen de figura base ]
+                </div>
+            </div>
+
+            <!-- Opciones de respuesta -->
+            <p class="etiqueta-figura">Selecciona la opción correcta:</p>
+            <div id="opciones" class="opciones-grid"></div>
+
+            <!-- Navegación -->
+            <div class="navegacion">
+                <button class="btn-secondary" id="btnAnterior" onclick="anterior()">← Anterior</button>
+                <button class="btn-primary"   id="btnSiguiente" onclick="siguiente()">Siguiente →</button>
+                <button class="btn-success oculto" id="btnFinalizar" onclick="finalizar()">Finalizar Test ✓</button>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/test.js"></script>
+</body>
+</html>
